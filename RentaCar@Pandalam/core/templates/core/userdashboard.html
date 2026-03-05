@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>User Dashboard - RentaCarPandalam</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header / Top Navigation -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-10 py-3 sticky top-0 z-50">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3 text-primary">
+                    <div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg">
+                        <span class="material-symbols-outlined text-primary text-2xl">directions_car</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">
+                        RentaCarPandalam</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-primary text-sm font-semibold leading-normal" href="{% url 'userdashboard' %}">Dashboard</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                        href="{% url 'vehicledetails' %}">Available Cars</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary transition-colors"
+                        href="{% url 'user_mybooking' %}">My Bookings</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end items-center gap-4 lg:gap-8">
+                <label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">
+                    <div
+                        class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                        <div class="text-slate-400 flex items-center justify-center pl-3">
+                            <span class="material-symbols-outlined text-xl">search</span>
+                        </div>
+                        <input
+                            class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-3 text-sm font-normal"
+                            placeholder="Search cars..." value="" />
+                    </div>
+                </label>
+                <div class="flex items-center gap-3">
+                    <div class="hidden lg:flex flex-col items-end">
+                        <span class="text-sm font-bold text-slate-900 dark:text-slate-100">Welcome, Alex Johnson</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Premium Member</span>
+                    </div>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20"
+                        data-alt="User profile portrait of a smiling man"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCkP2rB1OkhtCsrhLj9xZBxm_ToJYGgQfEiVopxEF306-4IuWGvvZA31gEL3cIddDwJguCrtvelsYKvzlB3MdPhsxoWysBVwgbxc4YR2u6LU12cF5Obmzsg26P-ncWXFn14wPzJ49MWXY3viQi2P2yaS0Ebh9DjmR0aeJlxIGk41cAZ6lB04txMII0BnVrxEC0uMDdGGnOG4J1lyn6T2xLMBRPiJAduGNm9SrIXLSiSZrD8Z1W0jQif_NCnzLxMfgaYJLgaEnPCjDxN");'>
+                    </div>
+                </div>
+                <button onclick="window.location.href='{% url 'index' %}'"
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-all">
+                    <span class="truncate">Logout</span>
+                </button>
+            </div>
+        </header>
+        <main data-aos="fade-up" class="flex-1 flex w-full max-w-[1440px] mx-auto">
+            <!-- Sidebar Navigation -->
+            <aside
+                class="hidden md:flex flex-col w-64 border-r border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900/50">
+                <div class="flex flex-col gap-1 mb-8">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Main Menu</h3>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary"
+                        href="{% url 'userdashboard' %}">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="text-sm font-semibold">Dashboard</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'userprofile' %}">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="text-sm font-medium">Profile</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'user_mybooking' %}">
+                        <span class="material-symbols-outlined">history</span>
+                        <span class="text-sm font-medium">Booking History</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="{% url 'vehicledetails' %}">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span class="text-sm font-medium">Saved Cars</span>
+                    </a>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Support</h3>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined">help</span>
+                        <span class="text-sm font-medium">Help Center</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </div>
+                <div class="mt-auto pt-6">
+                    <div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+                        <p class="text-xs font-bold text-primary mb-1 uppercase">Upgrade Account</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">Get unlimited miles
+                            and priority booking.</p>
+                        <button class="w-full bg-primary text-white text-xs font-bold py-2 rounded-lg">Go Pro</button>
+                    </div>
+                </div>
+            </aside>
+            <!-- Content Area -->
+            <div class="flex-1 p-6 lg:p-10 flex flex-col gap-8 overflow-y-auto">
+                <!-- Welcome & Stats -->
+                <div class="flex flex-col gap-1">
+                    <h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Overview</h1>
+                    <p class="text-slate-500 dark:text-slate-400">Welcome back, Alex! Here is what's happening with your
+                        rentals today.</p>
+                </div>
+                <!-- Recent Booking Preview -->
+                <section data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Recent Booking</h2>
+                        <a class="text-primary text-sm font-semibold hover:underline" href="{% url 'user_mybooking' %}">View
+                            All</a>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 lg:p-6 shadow-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+                            <div
+                                class="w-full lg:w-48 aspect-video rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img alt="Active rental BMW car" class="w-full h-full object-cover"
+                                    data-alt="Blue luxury sedan in a professional studio setting"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeY6iEdG4wfBCA9trC520S3x4tqnSyFV-Y9ITRulIKy7eyR--9BAR64oHT7U-h3peDQQqp87iT6xRRCzSaOFcrHfR3MJ_l43nOYIK8TWPgkfzQq4eJFDLWwBbzcsq2tE_XEGrDJeX2-dqNkeLFpy5hJQwJiZAff2YcMUy1hPWWpTyGKEH1tDISzVNRUQHxrs_4THA3FedZHqVsE1AgUIQsjyg40IGKqLu81uItLzwnBdhP-MZd6MFuip0UAdQh-wIcyBUQO2Fc09vk" />
+                            </div>
+                            <div class="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Car Model
+                                    </p>
+                                    <p class="font-bold text-slate-900 dark:text-white">BMW 5 Series</p>
+                                    <p class="text-xs text-slate-500">Automatic • KL-07-BP-9002</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Duration
+                                    </p>
+                                    <p class="font-bold text-slate-900 dark:text-white">Oct 12 - Oct 15</p>
+                                    <p class="text-xs text-slate-500">3 Days Remaining</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Location
+                                    </p>
+                                    <p class="font-bold text-slate-900 dark:text-white" data-location="Pandalam">
+                                        Pandalam Hub</p>
+                                    <p class="text-xs text-slate-500">Main Square Branch</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <span
+                                        class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full text-xs font-bold uppercase">Active
+                                        Rental</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button
+                                    class="flex-1 lg:flex-none px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Extend</button>
+                                <button
+                                    class="flex-1 lg:flex-none px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Available Cars Grid -->
+                <section data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex flex-col">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Available Automatic Cars</h2>
+                            <p class="text-sm text-slate-500">Top picks for self-drive in Pandalam</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button
+                                class="p-2 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors">
+                                <span class="material-symbols-outlined text-slate-500">tune</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Car Card 1 -->
+                        <div
+                            class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img alt="Tesla Model 3"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    data-alt="Red Tesla Model 3 electric car side view"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxFheCqB294nARu7OhrHa12bQDMszhRDODBhzP8aeUKV1e65ugpvQHHW1mn34KPB5qv99AlHJdfgAd4nyJRC9XSGXCS2s8JvyRnwKrVtJPIVyP2KBN83IhNlhX-12z8gtQVLYioKnyFHwPszyhOi5u8Qh9Hs3QeTgQEVRrXX_GAF4qbQAY0Gtnnp5OpvD7KXSEIooTg4Z8cOdTuYw5Ogk3FrSrY_ghCUuuOoM-HxE_-dYIyO43zg1BMisHHZ1YeOoQ-o7c7NvGuNDb" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2 py-1 rounded-lg shadow-sm">
+                                    <p class="text-xs font-bold text-primary">$80/day</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Tesla Model 3</h3>
+                                    <div class="flex items-center text-amber-500">
+                                        <span class="material-symbols-outlined text-sm fill-amber-500">star</span>
+                                        <span class="text-xs font-bold ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-5">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">settings</span>
+                                        Auto
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">bolt</span>
+                                        Electric
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">person</span>
+                                        5 Seats
+                                    </div>
+                                </div>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="w-full py-2.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold rounded-lg text-sm">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                        <!-- Car Card 2 -->
+                        <div
+                            class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img alt="Toyota Camry"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    data-alt="White Toyota Camry hybrid sedan parked on street"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZXZHSUv_mmy8m99snsAhi4Nt8ffudwmADAY0SHfhabNAwuUw5aoJrD-NgTTnPA8-PLBYcjZds6iAtPnBBe80p5RQ2JjNvKoRlAgEbLJCTCgZ0gTwyhR3SqCLhqo0BHeqevHh9bT-YaXNfEn93ZX2ftAHA_sRTSPhUN7vVYxCSazTbwxU1uNl1_BSK9uE9HGClAfAv5xGo0f_h47bo_8eXn1ksxl4Tq1czF6PTtvDQWF_WNN3h7l4eAQ3fIZeFXg1d9zHoDglBSFCb" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2 py-1 rounded-lg shadow-sm">
+                                    <p class="text-xs font-bold text-primary">$65/day</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Toyota Camry Hybrid</h3>
+                                    <div class="flex items-center text-amber-500">
+                                        <span class="material-symbols-outlined text-sm fill-amber-500">star</span>
+                                        <span class="text-xs font-bold ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-5">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">settings</span>
+                                        Auto
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">eco</span>
+                                        Hybrid
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">person</span>
+                                        5 Seats
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full py-2.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold rounded-lg text-sm">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                        <!-- Car Card 3 -->
+                        <div
+                            class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img alt="Honda Civic"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    data-alt="Dark gray Honda Civic sedan front view"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrgEy3BGwdTKmhVM8K5C22tWsV0jfrYys5Sv-1fFfjPENm3S1OiBNEMWVewSTpwSVNzlFiax-mjIxcrF8aRAvkDHGWtSfThyqhNB4pem7GD3RyKctiFgSjGuU-tHX4XFN7LVoGxoXjFqrKcZfES4hgJg1u_Z6qVx0sGexfv0BY6gs3wRKJ7NZhgeqsvcUvpQ62h2BIm-3Dpx_2uNoHHjHA4oNMMTLGdMg8YwtpcLcJb0TGnTUOhi0OqNf-VHUXI-1RwqnQv2xTjenl" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2 py-1 rounded-lg shadow-sm">
+                                    <p class="text-xs font-bold text-primary">$55/day</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Honda Civic</h3>
+                                    <div class="flex items-center text-amber-500">
+                                        <span class="material-symbols-outlined text-sm fill-amber-500">star</span>
+                                        <span class="text-xs font-bold ml-1">4.7</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-5">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">settings</span>
+                                        Auto
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">local_gas_station</span>
+                                        Petrol
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">person</span>
+                                        5 Seats
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full py-2.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold rounded-lg text-sm">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                        <!-- Car Card 4 -->
+                        <div
+                            class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img alt="BMW 3 Series"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    data-alt="Elegant blue BMW luxury sedan"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJDuAqMkIAlcvHtY-GSus-XYViK3w6yKWaL3BY9aNljBqMRvMQyhW4AL0YPzgeKgI-LJnv1nCeue5v78By6fGwh8OtQbp27DSP06xFXoIEKD94Q7ojaNN0NzklpiDdKkze4sJciEpVro7z69ftztoXg7uULvcNcxsdLErVNNu8Nuq39sQVa0CGwv70ln5uBlTczn_ttotHmEOkDwxWPspltPOMzQjk-J_tVfaPSnPDDC9Lu3RcuG-k7Ff_DrWeGphbjDvSHZtKCCmI" />
+                                <div
+                                    class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2 py-1 rounded-lg shadow-sm">
+                                    <p class="text-xs font-bold text-primary">$120/day</p>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-slate-900 dark:text-white">BMW 3 Series</h3>
+                                    <div class="flex items-center text-amber-500">
+                                        <span class="material-symbols-outlined text-sm fill-amber-500">star</span>
+                                        <span class="text-xs font-bold ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-5">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">settings</span>
+                                        Auto
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">local_gas_station</span>
+                                        Petrol
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm">person</span>
+                                        5 Seats
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full py-2.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all font-bold rounded-lg text-sm">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Quick Actions / Additional Info -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-primary/5 border border-primary/20 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-primary mb-2">Need a special request?</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Are you looking for long-term rentals
+                            or chauffeur-driven services? Contact our local support in Pandalam.</p>
+                        <div class="flex gap-3">
+                            <button class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg">Chat with
+                                us</button>
+                            <button
+                                class="px-4 py-2 bg-white dark:bg-slate-800 border border-primary/20 text-primary text-xs font-bold rounded-lg">View
+                                Services</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 text-white rounded-xl p-6 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold mb-2">Safety First</h3>
+                            <p class="text-slate-400 text-sm mb-4">All our automatic cars undergo a 50-point safety
+                                check and professional sanitization before every trip.</p>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-green-400">verified_user</span>
+                                <span class="text-xs font-medium">Fully Insured Rentals</span>
+                            </div>
+                        </div>
+                        <div class="absolute right-[-20px] bottom-[-20px] opacity-10">
+                            <span class="material-symbols-outlined text-[120px]">security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

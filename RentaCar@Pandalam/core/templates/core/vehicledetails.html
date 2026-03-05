@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Available Cars - RentaCarPandalam</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-20 py-4 bg-white dark:bg-slate-900 sticky top-0 z-50">
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-3 text-primary">
+                        <div class="size-8">
+                            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_6_330)">
+                                    <path clip-rule="evenodd"
+                                        d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                        fill="currentColor" fill-rule="evenodd"></path>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_6_330">
+                                        <rect fill="white" height="48" width="48"></rect>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h2 class="text-slate-900 dark:text-white text-xl font-extrabold leading-tight tracking-tight">
+                            RentaCarPandalam</h2>
+                    </div>
+                    <nav class="hidden lg:flex items-center gap-8">
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                            href="{% url 'index' %}">Home</a>
+                        <a class="text-primary text-sm font-bold border-b-2 border-primary"
+                            href="{% url 'vehicledetails' %}">Rent Cars</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                            href="{% url 'about' %}">About</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                            href="{% url 'contact' %}">Contact</a>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="window.location.href='{% url 'login' %}'"
+                        class="hidden sm:flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold tracking-wide hover:bg-blue-700 transition-all">
+                        Login
+                    </button>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-slate-200 dark:border-slate-700"
+                        data-alt="User profile avatar placeholder"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBA8ZqOhpe3Pxb6DHDU8q0r-qgHkhlGohqmG8zAw1yynh_JmoAt1WuBUxJTjxWhXVl7DmdX1HhAX011u_HAiQZ3_c2Q5LThTbfH-_Wv3D7yA82WO0-4G18_MpoXQyeBcWZGetFIvx6-vFEVIKITbe4yPbkoLjdRjbikdGXAgbizsCsaJF2eM80bIUDoaAGJkUMJxTgh6Pg4JFpzcyU-qjxzO5USizBEh7ywkWdgznh7Gb76Z6NkLq-b7bkGedAt35_isL1HUJWsQkWJ");'>
+                    </div>
+                </div>
+            </header>
+            <main data-aos="fade-up" class="flex-1 max-w-[1280px] mx-auto w-full px-6 md:px-10 py-8">
+                <div class="flex flex-col gap-2 mb-8 text-center md:text-left">
+                    <h1 class="text-slate-900 dark:text-white text-4xl font-extrabold tracking-tight">Available Cars
+                    </h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">Premium automatic self-drive rentals
+                        in Pandalam. Guaranteed smooth shifts for every journey.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mb-10">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+                        <div class="md:col-span-4">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Search
+                                Vehicle</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                                <input
+                                    class="w-full pl-10 pr-4 py-3 rounded-lg border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                    placeholder="Enter car name (e.g. Swift)..." type="text" />
+                            </div>
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Vehicle
+                                Type</label>
+                            <select
+                                class="w-full py-3 px-4 rounded-lg border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all appearance-none cursor-pointer">
+                                <option value="all">All Categories</option>
+                                <option value="hatchback">Hatchback</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="suv">SUV / MUV</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Sort by
+                                Price</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">sort</span>
+                                <select
+                                    class="w-full pl-10 pr-4 py-3 rounded-lg border-slate-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all appearance-none cursor-pointer">
+                                    <option value="relevance">Relevance</option>
+                                    <option value="low-to-high">Price: Low to High</option>
+                                    <option value="high-to-low">Price: High to Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button
+                                class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm">tune</span> Filter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Silver Maruti Swift parked in a urban area"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWerAU60oJkdbLrtYvNXwct5qO9d3x4_7gTdZwmUjBiXTGOGCtSnYRCrQMmFZtzXc0D-V530xP9ETL8JAE1zu6DumVlS1gJ7gQPvbK-a_sPaTZc1W6mRghZWJnmU-pxLryuLlFAmuEHBrJ_VAeW28WQomV5yUmxyr5NORrXPAqmV6oiNeKw1sd7v-oKozEA8T0nTjs6mCrskIErRBzwdoPX3TDVWFznCiyr36snroYDyx-PFYsPY6B7bFwuIP6pObtOF_EMZZjwt3N" />
+                            <div class="absolute top-3 left-3 flex gap-2">
+                                <span
+                                    class="bg-white/95 text-green-600 text-[10px] font-bold px-2 py-1 rounded shadow-sm flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs fill-1">check_circle</span> Available
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Maruti Swift
+                                    AT</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹1,500</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Petrol
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="White Hyundai Creta SUV driving"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK-wmL7abQvD82X8Z9pnVGNkuqJSP6Ga8kWZKxMWB0olYpiT6AX81Bp00mKizIpgZcgbvP_YzKaBkqkkO-iYUgjvUQi_LNG2lEQqADxYpHnKSxyjRiBCT3-k0bn99ELsctOrnYwPcEZfCNLqmo6VVex07ybPNr4skrga9GL7x35hd65po2Jrh-74XbEDk6DxiguNqNYtt7UkB0hNNrq1geAe9YM6QEWnFspbrIWa_VsqiFLzm4dzFLngzwSKluQbx2x3CRWEjMtPCp" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Hyundai Creta
+                                    AT</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹2,800</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Diesel
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Red Honda City Sedan luxury shot"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuATu6V2KgC56TLgjnImYsOlaZxNMCei6Pwb7WRn_fL57U3gaq62bhpYIEI7gYGkEwszOREZKcsFsoLQXPk-7dDjybhLrBtBqUwmgsJmH7IVTtVA92-K2mmf68megHhr_jRhlunAu6YIRhgKecC1v678Dmyxedqzy57kD6-y9wsezi-gH0evycG_-KV8UEaBWgLKsrYN3YpvCtxln4_dTod3eMJUBu8v61uwMxTrNty23WDgshwDzwi46qM_c7k4ZfTxSKnCXBH7dBst" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Honda City
+                                    CVT</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹2,200</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Petrol
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Teal Tata Nexon EV electric vehicle"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSB5J2aezdx8j5DKuKDXEHk0dG4S_noEusNZuoPM4UQmL4tUnb8q4WuZ0q7GfMzXP8x9UssYmYR4XwVvSAqTWgH8545CIQLpetcv41N0jWi_Br7abnRfOX4hdOuH6ux7r64i6yRHYq7IDvMpOz45G8FFTn2MP3gm5Vbk3mQwO1bhI2SQh2MKH0BtjQ2mRGpxWh0cCUD5VCCsi6iJyTSZwTpj7h9opSAzKNMr6uaFNG8zmUyXmiq8UcGeookooW8eDaqFYQdEndWGUY" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="bg-blue-50 text-primary text-[10px] font-bold px-2 py-1 rounded shadow-sm flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">bolt</span> Electric
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Tata Nexon EV
+                                </h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹3,200</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">battery_charging_full</span> 312km
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Blue Kia Seltos SUV profile view"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ofzEARi6oJwOX7duYSrz38X4J8RCGZPFtXoJDDJc5OLR5s7kp1-kRIJgsUg-lmICfM37FQLRNWsQAfUmb3FA-PPc5THLfht-7fEw8svhwmCUylGmSEvihk84jsa8P1styDhA9UGMLg9AdnPeidxixs6pjS9zqgYjxonBdXjsV2tFBVsOYjyi-4sv-REbfVsOZZe7RZl7kj3Za81xupl5kSMDe8wFT15FTAIgWyT8QeJaoQkhdyigVm1I4JBs3kNEPF1qOeOVUiWa" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Kia Seltos
+                                    IVT</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹3,000</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Petrol
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="White Mahindra XUV700 parked"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9U4n-8jLCgMlmyaAU9XVlWpsyTl4rgl3gG6uUanKpQCnqoxvznslae_VBSz9FnffihgyGjn305eWeLN-1EXMDaYOhwNFDRVxbdrYxrbZE9VqZEEC5Ca8RjN2NVBha1NcF8yz1-o1GXKBQG2r69aozrIDovBXKOXaLrpjjLcyhsAkVQNAzWlPuIpu83nXJQZJQxBkl3ledLwAlbUbMEP3Z4Rpvsiq8nUajCOdbe_KZoTpWNy1U704vlZAGqQWng0jcON-DnazqvPyp" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Mahindra
+                                    XUV700</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹4,500</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">groups</span> 7 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Diesel
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="Grey Volkswagen Virtus sedan side profile"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnDmqfsZxWc_c8WIarJ6nCv-CnIwq5m5v--5ffIYPJtukmt-o-1tHbpA2mFJ3FQ2rZRgg1jtJJoxoemlxNaDzqparO2A_v7tFA63x5H4oOJgHiV2T_zlVci6e_O8kePIpks07kcpw-MBu5danY_bI6GWKvW3WHXuNtpEXRxAuRk-sb6BMbVauyiCPJEIB9bs9D7NzSEY70bE9aAP7vYKn-OHSOkkfUhJm_MqucSlQMv2B9HfeFYYAaBCxkbYc9G9Pzp1sN4FH2OdKh" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">VW Virtus GT
+                                </h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹2,600</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Petrol
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="window.location.href='{% url 'vehicledetails' %}'"
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button onclick="window.location.href='{% url 'bookingForm' %}'"
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                data-alt="White Toyota Glanza hatchback"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMD5I3KFAuNwAdSjPNU7SmbFhPMoa5MrStzu5-RUDWMP-ysq2hqKMvJYQamGBSiCfnH4vi35DdRarlCs9PeOgnPdKRWlYo_SxkRHigaEEHj0CEZVQX-wmPHGGo4_JkBkw2xtHEX-wf_IIVunTBtAd7sQAbMBRpvXDwUqRR1aZuWEw3FFM9RpECYR7nbpS1Qn-PO_TX1ozaNWr2QUqQfHhC6F_o60d1fUgHuAjAVNSiVCYBUPIE-rmgBpz19Ct8sPMpnS-cpZhMu6Hs" />
+                            <div class="absolute top-3 right-3">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest shadow-lg">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-slate-900 dark:text-white font-bold text-lg leading-tight">Toyota Glanza
+                                    AMT</h3>
+                                <div class="text-right">
+                                    <span class="text-primary font-extrabold text-xl">₹1,600</span>
+                                    <span class="text-slate-400 text-[10px] block font-semibold uppercase">/ day</span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-xs mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">event_seat</span> 5 Seats
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">local_gas_station</span> Petrol
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button
+                                    class="flex-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 transition-colors">View
+                                    Details</button>
+                                <button
+                                    class="flex-[1.5] bg-primary text-white font-bold text-xs py-3 rounded-lg shadow-lg shadow-primary/25 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">Book
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 flex justify-center items-center gap-2">
+                    <button
+                        class="size-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-colors">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button
+                        class="size-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+                    <button
+                        class="size-10 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-colors font-bold">2</button>
+                    <button
+                        class="size-10 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-colors font-bold">3</button>
+                    <button
+                        class="size-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </main>
+            <footer data-aos="fade-up"
+                class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-20 py-12 px-6 md:px-20">
+                <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+                    <div class="md:col-span-1 space-y-4">
+                        <div class="flex items-center gap-2 text-primary">
+                            <div class="size-6">
+                                <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                        fill="currentColor"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-slate-900 dark:text-white text-lg font-bold">RentaCarPandalam</h2>
+                        </div>
+                        <p class="text-slate-500 text-sm">Your trusted partner for self-drive car rentals in Pandalam.
+                            Explore with freedom.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 dark:text-white font-bold mb-4 uppercase text-xs tracking-widest">
+                            Company</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 font-medium">
+                            <li><a class="hover:text-primary transition-colors" href="{% url 'about' %}">About Us</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="{% url 'vehicledetails' %}">Our Fleet</a>
+                            </li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 dark:text-white font-bold mb-4 uppercase text-xs tracking-widest">
+                            Support</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 font-medium">
+                            <li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Rental Policy</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 dark:text-white font-bold mb-4 uppercase text-xs tracking-widest">
+                            Contact Us</h4>
+                        <ul class="space-y-2 text-sm text-slate-500 font-medium">
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-sm">mail</span> info@rentacarpandalam.com</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-sm">phone</span> +91 98765 43210</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="material-symbols-outlined text-sm">location_on</span> Main Rd, Pandalam,
+                                Kerala</li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="max-w-[1280px] mx-auto mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-slate-400 text-xs">© 2026 RentaCarPandalam. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">public</span></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">group</span></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">share</span></a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

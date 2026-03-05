@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <title>User Profile - RentaCarPandalam</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header Section -->
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-10 py-3 bg-white dark:bg-slate-900">
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-4 text-primary">
+                        <div class="size-6">
+                            <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_6_330)">
+                                    <path clip-rule="evenodd"
+                                        d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                        fill="currentColor" fill-rule="evenodd"></path>
+                                </g>
+                                <defs>
+                                    <clippath id="clip0_6_330">
+                                        <rect fill="white" height="48" width="48"></rect>
+                                    </clippath>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h2
+                            class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">
+                            RentaCarPandalam</h2>
+                    </div>
+                    <nav class="flex items-center gap-9">
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors"
+                            href="{% url 'index' %}">Home</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors"
+                            href="{% url 'vehicledetails' %}">Cars</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors"
+                            href="{% url 'user_mybooking' %}">Bookings</a>
+                        <a class="text-primary text-sm font-bold leading-normal" href="{% url 'userprofile' %}">Profile</a>
+                    </nav>
+                </div>
+                <div class="flex flex-1 justify-end gap-8 items-center">
+                    <label class="flex flex-col min-w-40 h-10 max-w-64">
+                        <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                            <div class="text-slate-500 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg"
+                                data-icon="search">
+                                <span class="material-symbols-outlined text-xl">search</span>
+                            </div>
+                            <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary border-none bg-slate-100 dark:bg-slate-800 h-full placeholder:text-slate-500 px-4 rounded-l-none pl-2 text-base font-normal leading-normal"
+                                placeholder="Search fleet..." value="" />
+                        </div>
+                    </label>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20"
+                        data-alt="User profile avatar of John Doe"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-y03mTRYCp2tzgWfQ8GSGYbZCC5dhhtor0otS6VMCZfzdtXiPunvzWHskfio36oOXduIoKjut9DU9joG4Lhs1jzwjfJUIJLtPLE0SGbt9yvhgG6Cy44nKJAhGxXDxJWU77wo6us9kRAfDZkjb0CL3vfYLesd2Q8mjqEvqG3Vj1AR3x0Vf2_ZNypB1Ovi6hIfiyFH5LkduwLjPu_fq-P7B_OmNvaTswXCHK5nEfHXkdV26R5acxgUNgDLD7RUt4S7kRjl3Mku_I4BM");'>
+                    </div>
+                </div>
+            </header>
+            <main data-aos="fade-up" class="flex flex-1 justify-center py-8">
+                <div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-6">
+                    <!-- Breadcrumbs & Header -->
+                    <div class="flex flex-col gap-2 mb-6">
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                            <a class="hover:text-primary transition-colors" href="{% url 'userdashboard' %}">Home</a>
+                            <span class="material-symbols-outlined text-xs">chevron_right</span>
+                            <span class="text-slate-900 dark:text-slate-100 font-medium">Profile</span>
+                        </div>
+                        <div class="flex flex-wrap justify-between items-end gap-4 mt-4">
+                            <div class="flex flex-col gap-1">
+                                <h1
+                                    class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">
+                                    My Profile</h1>
+                                <p class="text-slate-500 dark:text-slate-400 text-base">Manage your personal information
+                                    and verified documents</p>
+                            </div>
+                            <button
+                                class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                                <span class="material-symbols-outlined text-lg">edit</span>
+                                <span>Edit Profile</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Profile Header Card -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="flex items-center gap-6">
+                                <div class="relative">
+                                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24 md:h-32 md:w-32 ring-4 ring-primary/10"
+                                        data-alt="Detailed user profile portrait"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWsvqq-umawIG2ZkyvdOLpYdz4RoYzcchbQJ03YG8yvGZXLciZBX9vQYRAR3m-p17xziJdmRdQ-y8p8EJ8dgm95lOhDpTLLt0Am1k5dd8rmBS1Hhktxg0zNGlLvLrl1FTIwqu_NORLUrjl9tFVFPUqLaE0CduV_Q658Mi19sS97UWco0fGcyzIRk4QeP-x2PgnG6EjkVH6lQOKjBrOZ_JaBT2eE1UwKJIRcpgWjepoJh_vNmDr006SamkyDrTj8AcCKt6QkOp8-EY1");'>
+                                    </div>
+                                    <button
+                                        class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-md hover:scale-105 transition-transform">
+                                        <span class="material-symbols-outlined text-sm">photo_camera</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-col">
+                                    <p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">John Doe</p>
+                                    <p class="text-slate-500 dark:text-slate-400 font-medium">Member since Oct 2023</p>
+                                    <div
+                                        class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-bold uppercase tracking-wider">
+                                        <span class="material-symbols-outlined text-sm">verified_user</span>
+                                        Verified Driver
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <button
+                                    class="flex-1 md:flex-none px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                    Change Password
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Details Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Personal Info -->
+                        <div class="space-y-6">
+                            <h3
+                                class="text-slate-900 dark:text-slate-100 text-xl font-bold border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">person</span>
+                                Personal Information
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex flex-col gap-1">
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Full
+                                        Name</label>
+                                    <p class="text-slate-900 dark:text-slate-100 font-medium">Johnathan Alexander Doe
+                                    </p>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone
+                                        Number</label>
+                                    <p class="text-slate-900 dark:text-slate-100 font-medium">+91 98765 43210</p>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email
+                                        Address</label>
+                                    <p class="text-slate-900 dark:text-slate-100 font-medium">john.doe@example.com</p>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Residential
+                                        Address</label>
+                                    <p class="text-slate-900 dark:text-slate-100 font-medium leading-relaxed">
+                                        123 Green Valley Road, Pandalam,<br />
+                                        Pathanamthitta, Kerala - 689501
+                                    </p>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Security</label>
+                                    <div class="flex items-center gap-2">
+                                        <p class="text-slate-900 dark:text-slate-100 font-medium">••••••••••••</p>
+                                        <span
+                                            class="material-symbols-outlined text-slate-400 text-sm cursor-pointer hover:text-primary transition-colors">visibility_off</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Documents Section -->
+                        <div class="space-y-6">
+                            <h3
+                                class="text-slate-900 dark:text-slate-100 text-xl font-bold border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">description</span>
+                                Identity Documents
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Aadhaar Card -->
+                                <div
+                                    class="group relative bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 transition-all hover:border-primary/50">
+                                    <div class="aspect-[1.6/1] bg-center bg-cover"
+                                        data-alt="Aadhaar Card document thumbnail preview"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCH7SwjGt010rbbA1u1AP8FP9mppSPVrqmY42k7E6sgpttwI8Senpb9W63HUtptBkb9CE-yX1y0HKZigoHX-npcWe9pOStqV6wxy0Vv1tkf_0fUFC2kRoPK7GlukoNwgJG1tkNGHbmHfX9Z0q2KgkfkLxEtDK1aStwkyI0xGGsjHwrmTo8CVxTabl2dQr51GEmCI9QlHl8Mc4ufucmfsPiDYcbToPrHJ90D-TrZw24rEolV62U-5t741rJS3q4ih3eWPL84czq2YaNv");'>
+                                    </div>
+                                    <div class="p-3">
+                                        <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Aadhaar Card</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Verified on 12/10/2023</p>
+                                    </div>
+                                    <div
+                                        class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                        <button
+                                            class="p-2 bg-white rounded-full text-slate-900 hover:text-primary"><span
+                                                class="material-symbols-outlined">zoom_in</span></button>
+                                        <button
+                                            class="p-2 bg-white rounded-full text-slate-900 hover:text-primary"><span
+                                                class="material-symbols-outlined">refresh</span></button>
+                                    </div>
+                                </div>
+                                <!-- License Card -->
+                                <div
+                                    class="group relative bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 transition-all hover:border-primary/50">
+                                    <div class="aspect-[1.6/1] bg-center bg-cover"
+                                        data-alt="Driving License document thumbnail preview"
+                                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCO2PZ0jb1H01SwFrCT4n0sm6NFOIgleKKWB0DZIuayNjgfPg0K9qjm6XyocXEfFAqErQn25JpMBL6F46Xd5DOsJDh5ME5egwsJHF5rxAqKtIi-okFPENt5Gwq_FBgK47B5LF6_I46Kj9ffRGWtc3qpCEqIbVop--EmbK24sWYNxJBA7fAy_ruFpVsX0mOPKeR2rREUdO97kGimhitPXtK0WZpL3Yx8OP1WNWr0rycSf3EqvSoBrn7Ws6c8tE2BHzDiZOE_jfnLjk5N");'>
+                                    </div>
+                                    <div class="p-3">
+                                        <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Driving License
+                                        </p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Exp: 24/05/2028</p>
+                                    </div>
+                                    <div
+                                        class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                        <button
+                                            class="p-2 bg-white rounded-full text-slate-900 hover:text-primary"><span
+                                                class="material-symbols-outlined">zoom_in</span></button>
+                                        <button
+                                            class="p-2 bg-white rounded-full text-slate-900 hover:text-primary"><span
+                                                class="material-symbols-outlined">refresh</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/10">
+                                <div class="flex gap-3">
+                                    <span class="material-symbols-outlined text-primary">info</span>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-bold text-primary">Document Verification</p>
+                                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-normal">
+                                            Documents are encrypted and stored securely. You can update your license
+                                            details 30 days before expiry.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quick Stats/History Section -->
+                    <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                            <span class="material-symbols-outlined text-3xl text-primary mb-2">car_rental</span>
+                            <p class="text-2xl font-black text-slate-900 dark:text-slate-100">12</p>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Bookings</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                            <span class="material-symbols-outlined text-3xl text-primary mb-2">distance</span>
+                            <p class="text-2xl font-black text-slate-900 dark:text-slate-100">2,450</p>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">KM Driven</p>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+                            <span class="material-symbols-outlined text-3xl text-primary mb-2">star</span>
+                            <p class="text-2xl font-black text-slate-900 dark:text-slate-100">4.9</p>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Driver Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- Footer for branding consistency -->
+            <footer data-aos="fade-up"
+                class="border-t border-slate-200 dark:border-slate-800 py-10 px-6 mt-12 bg-white dark:bg-slate-900/50">
+                <div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="size-5 text-primary/60">
+                            <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd"
+                                    d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                    fill="currentColor" fill-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">© 2026 RentaCarPandalam.
+                            All rights reserved.</span>
+                    </div>
+                    <div class="flex gap-8">
+                        <a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Terms</a>
+                        <a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Privacy</a>
+                        <a class="text-slate-400 hover:text-primary transition-colors text-sm" href="#">Help Center</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

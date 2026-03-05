@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Booking Form - RentaCarPandalam</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-size: 20px;
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="relative flex flex-col w-full">
+        <!-- Header/Navigation -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 lg:px-40 py-4 bg-white dark:bg-slate-900">
+            <div class="flex items-center gap-3 text-primary">
+                <div class="size-6">
+                    <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-slate-900 dark:text-slate-100 text-lg font-extrabold leading-tight tracking-tight">
+                    RentaCarPandalam</h2>
+            </div>
+            <div class="flex items-center gap-8">
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors"
+                        href="{% url 'vehicledetails' %}">Cars</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors"
+                        href="#">How it Works</a>
+                    <a class="text-slate-600 dark:text-slate-400 text-sm font-medium hover:text-primary transition-colors"
+                        href="{% url 'about' %}">About</a>
+                </nav>
+                <button onclick="window.location.href='{% url 'login' %}'"
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                    Login
+                </button>
+            </div>
+        </header>
+        <main data-aos="fade-up" class="flex-1 flex justify-center py-12 px-6">
+            <div class="max-w-[1000px] w-full grid grid-cols-1 lg:grid-cols-5 gap-12">
+                <!-- Booking Details Left Column -->
+                <div class="lg:col-span-3 space-y-8">
+                    <div>
+                        <h1
+                            class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-tight mb-2">
+                            Complete Your Booking</h1>
+                        <p class="text-slate-600 dark:text-slate-400 text-lg">Secure your automatic vehicle for a
+                            seamless self-drive experience.</p>
+                    </div>
+                    <!-- Form Section -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <!-- Pickup Location -->
+                        <div class="flex flex-col gap-2">
+                            <label
+                                class="text-slate-900 dark:text-slate-100 text-sm font-bold uppercase tracking-wider">Pickup
+                                Location</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+                                <select
+                                    class="form-select flex w-full rounded-lg border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-800 h-14 pl-12 pr-4 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-1 focus:ring-primary text-base font-medium">
+                                    <option disabled="" selected="" value="">Select pickup point</option>
+                                    <option value="pandalam">Pandalam City Center</option>
+                                    <option value="mavelikara">Mavelikara Railway Station</option>
+                                    <option value="chengannur">Chengannur Junction</option>
+                                    <option value="kayamkulam">Kayamkulam Bus Stand</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Dates Row -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-slate-900 dark:text-slate-100 text-sm font-bold uppercase tracking-wider">Pickup
+                                    Date &amp; Time</label>
+                                <div class="relative">
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">calendar_today</span>
+                                    <input
+                                        class="form-input w-full rounded-lg border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-800 h-14 pl-12 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-1 focus:ring-primary"
+                                        type="datetime-local" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-slate-900 dark:text-slate-100 text-sm font-bold uppercase tracking-wider">Drop
+                                    Date &amp; Time</label>
+                                <div class="relative">
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">event_busy</span>
+                                    <input
+                                        class="form-input w-full rounded-lg border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-800 h-14 pl-12 text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-1 focus:ring-primary"
+                                        type="datetime-local" />
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-4">
+                            <button onclick="window.location.href='{% url 'successbookingPage' %}'"
+                                class="flex-1 flex items-center justify-center gap-2 h-14 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                                <span class="material-symbols-outlined">save</span>
+                                Confirm Booking
+                            </button>
+                            <button
+                                class="flex-[1.5] flex items-center justify-center gap-2 h-14 rounded-lg bg-[#25D366] text-white font-black text-lg hover:brightness-110 transition-all shadow-lg shadow-green-500/20">
+                                <svg class="size-6 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z">
+                                    </path>
+                                </svg>
+                                Pay via WhatsApp
+                            </button>
+                        </div>
+                        <p class="text-center text-xs text-slate-500 dark:text-slate-400 px-8">
+                            Our representative will contact you on WhatsApp to share the digital invoice and coordinate
+                            car delivery upon payment confirmation.
+                        </p>
+                    </div>
+                </div>
+                <!-- Summary Sidebar -->
+                <div class="lg:col-span-2">
+                    <div class="sticky top-12 space-y-6">
+                        <div
+                            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                            <div class="h-48 relative">
+                                <img alt="Modern silver automatic sedan" class="w-full h-full object-cover"
+                                    data-alt="Modern silver automatic sedan parked in city"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkY14AQRML3d_Sytcdquwyq558DfclAad2SLU_HPNrr4nWSg1bNBQRcnDvQIr_8Fs36JvHax79QD6zKh1MstmSKGWva5Uh_DWTSkj1gbupWoLz0VzkIdKea6G3O6SjwCfdyio94HAAoDQ5dTHDId__x3xrEKTy7mUvoEr-DCAA75usIOMgZ3yKhwUb9BVJyDrdz9GNF6f6dFPLeJukbgg9rE9Js8OOrTKkxgtxGJH40cFhKq8lCLRCO1684ZFpp3u-y2k85s1qI26j" />
+                                <div class="absolute top-4 left-4">
+                                    <span
+                                        class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-widest">Automatic</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold mb-1">Honda City (2023)
+                                </h3>
+                                <div class="flex items-center gap-1 text-yellow-500 mb-4">
+                                    <span class="material-symbols-outlined fill-current">star</span>
+                                    <span class="material-symbols-outlined fill-current">star</span>
+                                    <span class="material-symbols-outlined fill-current">star</span>
+                                    <span class="material-symbols-outlined fill-current">star</span>
+                                    <span class="material-symbols-outlined">star_half</span>
+                                    <span class="text-slate-500 dark:text-slate-400 text-sm ml-2">(48 reviews)</span>
+                                </div>
+                                <div class="space-y-3 py-4 border-y border-slate-100 dark:border-slate-800">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-slate-500 dark:text-slate-400">Daily Rate</span>
+                                        <span class="text-slate-900 dark:text-slate-100 font-semibold">₹2,499</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-slate-500 dark:text-slate-400">Duration</span>
+                                        <span class="text-slate-900 dark:text-slate-100 font-semibold">-- days</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-slate-500 dark:text-slate-400">Security Deposit</span>
+                                        <span class="text-slate-900 dark:text-slate-100 font-semibold">₹5,000</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center pt-4">
+                                    <span class="text-slate-900 dark:text-slate-100 font-bold">Total Estimated</span>
+                                    <span class="text-primary text-2xl font-black">₹----</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Trust Indicators -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                class="bg-white/50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center">
+                                <span class="material-symbols-outlined text-primary mb-2">verified_user</span>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Fully Insured</span>
+                            </div>
+                            <div
+                                class="bg-white/50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center">
+                                <span class="material-symbols-outlined text-primary mb-2">support_agent</span>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">24/7 Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer data-aos="fade-up"
+            class="mt-auto border-t border-slate-200 dark:border-slate-800 py-8 px-6 bg-white dark:bg-slate-900">
+            <div class="max-w-[1000px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2 text-slate-400">
+                    <span class="material-symbols-outlined">copyright</span>
+                    <p class="text-sm font-medium">2026 RentaCarPandalam. All rights reserved.</p>
+                </div>
+                <div class="flex gap-6">
+                    <a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    <a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Terms of Service</a>
+                    <a class="text-sm text-slate-500 hover:text-primary transition-colors"
+                        href="{% url 'contact' %}">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

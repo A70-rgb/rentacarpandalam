@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Bookings | RentaCarPandalam</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Top Navigation Bar -->
+        <header
+            class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex h-16 items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
+                            <span class="material-symbols-outlined">directions_car</span>
+                        </div>
+                        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RentaCarPandalam
+                        </h2>
+                    </div>
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="{% url 'index' %}">Home</a>
+                        <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="{% url 'vehicledetails' %}">Cars</a>
+                        <a class="text-sm font-semibold text-primary" href="{% url 'user_mybooking' %}">My Bookings</a>
+                        <a class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="{% url 'userprofile' %}">Profile</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button onclick="window.location.href='{% url 'index' %}'"
+                            class="flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            Sign Out
+                        </button>
+                        <div
+                            class="h-10 w-10 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center overflow-hidden">
+                            <span class="material-symbols-outlined text-primary">person</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main data-aos="fade-up" class="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <!-- Page Header -->
+            <div class="mb-8 flex flex-col gap-2">
+                <h1 class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">My Bookings</h1>
+                <p class="text-slate-500 dark:text-slate-400">Manage your upcoming and past self-drive car rentals with
+                    ease.</p>
+            </div>
+            <!-- Success Banner (Conditional Variant) -->
+            <div class="mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
+                <div
+                    class="flex flex-col items-start justify-between gap-4 rounded-xl border border-green-200 dark:border-green-900/30 bg-green-50 dark:bg-green-900/10 p-5 sm:flex-row sm:items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30 text-green-600">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold text-green-900 dark:text-green-100">Booking confirmed
+                                successfully</p>
+                            <p class="text-sm text-green-700 dark:text-green-400">Your rental request for the Toyota
+                                Glanza has been received and is being processed.</p>
+                        </div>
+                    </div>
+                    <a class="flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-bold text-white hover:bg-green-700 transition-colors"
+                        href="{% url 'user_mybooking' %}">
+                        View details
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Bookings Table Container -->
+            <div
+                class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/50">
+                                <th
+                                    class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    Booking ID</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    Car Model</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    Dates</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    Status</th>
+                                <th
+                                    class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <!-- Booking Row 1 -->
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                <td
+                                    class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400">
+                                    #BK-8821</td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="h-10 w-14 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-slate-400">directions_car</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-slate-900 dark:text-white">Toyota Glanza
+                                            (AT)</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 12 - Oct 15, 2023
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/30 px-3 py-1 text-xs font-bold text-green-700 dark:text-green-400">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-green-600"></span>
+                                        Confirmed
+                                    </span>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-right">
+                                    <button
+                                        class="text-sm font-bold text-red-500 hover:text-red-700 transition-colors">Cancel</button>
+                                </td>
+                            </tr>
+                            <!-- Booking Row 2 -->
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                <td
+                                    class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400">
+                                    #BK-8845</td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="h-10 w-14 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-slate-400">directions_car</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-slate-900 dark:text-white">Honda Amaze
+                                            (CVT)</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">
+                                    Nov 02 - Nov 05, 2023
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-900/30 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-amber-600"></span>
+                                        Pending
+                                    </span>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-right">
+                                    <button
+                                        class="text-sm font-bold text-red-500 hover:text-red-700 transition-colors">Cancel</button>
+                                </td>
+                            </tr>
+                            <!-- Booking Row 3 -->
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                <td
+                                    class="px-6 py-5 whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400">
+                                    #BK-8710</td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="h-10 w-14 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-slate-400">directions_car</span>
+                                        </div>
+                                        <span class="text-sm font-bold text-slate-900 dark:text-white">Maruti Swift
+                                            (AMT)</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">
+                                    Sep 20 - Sep 22, 2023
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap">
+                                    <span
+                                        class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-bold text-slate-600 dark:text-slate-400">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                                        Completed
+                                    </span>
+                                </td>
+                                <td class="px-6 py-5 whitespace-nowrap text-right">
+                                    <span class="text-xs font-medium text-slate-400">No actions available</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination / Footer of table -->
+                <div
+                    class="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 px-6 py-4">
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Showing 3 of 12 bookings</p>
+                    <div class="flex gap-2">
+                        <button
+                            class="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50">Previous</button>
+                        <button
+                            class="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer data-aos="fade-up" class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark py-12">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">directions_car</span>
+                        <span class="font-bold text-slate-900 dark:text-white">RentaCarPandalam</span>
+                    </div>
+                    <nav class="flex flex-wrap justify-center gap-8">
+                        <a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="#">Terms of Service</a>
+                        <a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="#">Privacy Policy</a>
+                        <a class="text-sm text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                            href="{% url 'contact' %}">Contact Us</a>
+                    </nav>
+                    <div class="flex gap-4">
+                        <a class="rounded-full bg-slate-100 dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all"
+                            href="#">
+                            <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1V12h3l-.5 3H13v6.8c4.56-.93 8-4.96 8-9.8z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a class="rounded-full bg-slate-100 dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all"
+                            href="#">
+                            <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M12.315 2c2.43 0 2.784.012 3.855.06 1.061.048 1.791.222 2.427.471.67.243 1.242.568 1.811 1.14.571.572.895 1.14 1.14 1.811.249.636.423 1.366.471 2.427.048 1.071.06 1.425.06 3.855 0 2.429-.012 2.783-.06 3.855-.048 1.062-.222 1.791-.471 2.427-.243.67-.568 1.242-1.14 1.811-.572.571-1.14.895-1.811 1.14-.636.249-1.366.423-2.427.471-1.071.048-1.425.06-3.855.06-2.43 0-2.784-.012-3.855-.06-1.062-.048-1.791-.222-2.427-.471-.67-.243-1.242-.568-1.811-1.14-.572-.571-1.14-.895-1.811-1.14-.636-.249-1.366-.423-2.427-.471-1.071-.048-1.425-.06-3.855-.06-2.43 0-2.784.012-3.855.06-1.062.048-1.791.222-2.427.471-.67.243-1.242.568-1.811 1.14-.572.571-1.14.895-1.811 1.14-.636.249-1.366.423-2.427.471-1.071.048-1.425.06-3.855.06zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm5.247-8.145a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a class="rounded-full bg-slate-100 dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-all"
+                            href="#">
+                            <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-8 text-center text-sm text-slate-400 dark:text-slate-500">
+                    © 2023 RentaCarPandalam. All rights reserved. Self-drive car rental across the region.
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

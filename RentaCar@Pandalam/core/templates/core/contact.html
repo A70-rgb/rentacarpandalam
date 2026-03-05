@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RentaCarPandalam | Contact &amp; Feedback</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Top Navigation Bar -->
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 md:px-20 py-4 bg-white dark:bg-slate-900 sticky top-0 z-50">
+                <div class="flex items-center gap-3">
+                    <div class="text-primary">
+                        <span class="material-symbols-outlined text-4xl">directions_car</span>
+                    </div>
+                    <h2 class="text-slate-900 dark:text-slate-100 text-xl font-extrabold leading-tight tracking-tight">
+                        RentaCarPandalam</h2>
+                </div>
+                <div class="flex flex-1 justify-end gap-6 items-center">
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors"
+                            href="{% url 'index' %}">Home</a>
+                        <a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors"
+                            href="{% url 'about' %}">About</a>
+                        <a class="text-primary text-sm font-bold transition-colors border-b-2 border-primary"
+                            href="{% url 'contact' %}">Contact</a>
+                    </nav>
+                    <div class="flex items-center gap-4">
+                        <button onclick="window.location.href='{% url 'login' %}'"
+                            class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold transition-all hover:bg-blue-700 active:scale-95 shadow-md shadow-primary/20">
+                            Login
+                        </button>
+                        <div class="bg-slate-200 dark:bg-slate-700 aspect-square bg-cover rounded-full size-10 border border-slate-300 dark:border-slate-600"
+                            data-alt="User profile placeholder avatar circular"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBANxufNWyJwzWnWO9wfDGw67UhgZIROLw_fk5ek_89sfuNCuw4RZJ8lElZDdzxgCqoDbSgzS2Kna6E2ToXxZeNF_qXOgzrVn1SbEqnO4eu1QDSMgZwuEz4FwBZEKD1OHcZzsXN9-KcVTHegGAsRWaFJSF40IsX-92PlmkoG_KtT1wAZ7WCObGGx_Awig7FhXf-pfiUg8NrBF6_PgzRN0u-vOkN0roQDW38uPaD1kEUGYkDkd_kUqO2xuxNqcj1DF4eE9MuEHrLuFWM")'>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <main data-aos="fade-up" class="flex-1 px-6 md:px-20 py-10 max-w-7xl mx-auto w-full">
+                <!-- Header Section -->
+                <div class="mb-12">
+                    <h1
+                        class="text-slate-900 dark:text-slate-100 text-4xl md:text-5xl font-black leading-tight tracking-tight mb-4">
+                        Get in Touch</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">Have questions about our self-drive
+                        automatic rentals? We're here to help you hit the road with ease.</p>
+                </div>
+                <!-- Split Screen Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+                    <!-- Left: Contact Form -->
+                    <div
+                        class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h2 class="text-slate-900 dark:text-slate-100 text-2xl font-bold mb-6">Send Feedback &amp;
+                            Inquiries</h2>
+                        <form action="#" class="space-y-5" method="POST">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-2">
+                                    <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Full
+                                        Name</label>
+                                    <input
+                                        class="rounded-lg border-slate-200 dark:border-slate-800 dark:bg-slate-800 focus:ring-primary focus:border-primary p-3 text-sm"
+                                        placeholder="John Doe" type="text" />
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Email
+                                        Address</label>
+                                    <input
+                                        class="rounded-lg border-slate-200 dark:border-slate-800 dark:bg-slate-800 focus:ring-primary focus:border-primary p-3 text-sm"
+                                        placeholder="john@example.com" type="email" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Subject</label>
+                                <input
+                                    class="rounded-lg border-slate-200 dark:border-slate-800 dark:bg-slate-800 focus:ring-primary focus:border-primary p-3 text-sm"
+                                    placeholder="Car Availability, Support, etc." type="text" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Message</label>
+                                <textarea
+                                    class="rounded-lg border-slate-200 dark:border-slate-800 dark:bg-slate-800 focus:ring-primary focus:border-primary p-3 text-sm resize-none"
+                                    placeholder="Tell us more about your inquiry..." rows="5"></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-4 rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+                                type="submit">
+                                <span class="material-symbols-outlined">send</span>
+                                Submit Feedback
+                            </button>
+                        </form>
+                    </div>
+                    <!-- Right: Contact Details -->
+                    <div class="flex flex-col justify-center">
+                        <h2 class="text-slate-900 dark:text-slate-100 text-2xl font-bold mb-8">Contact Details</h2>
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-5">
+                                <div
+                                    class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                    <span class="material-symbols-outlined text-2xl">call</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-slate-900 dark:text-slate-100 font-bold text-lg">Call Us</h3>
+                                    <p class="text-slate-500 dark:text-slate-400">+91 98765 43210</p>
+                                    <p class="text-slate-500 dark:text-slate-400">+91 473 222 3344</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5">
+                                <div
+                                    class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                    <span class="material-symbols-outlined text-2xl">mail</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-slate-900 dark:text-slate-100 font-bold text-lg">Email Us</h3>
+                                    <p class="text-slate-500 dark:text-slate-400">support@rentacarpandalam.com</p>
+                                    <p class="text-slate-500 dark:text-slate-400">inquiry@rentacarpandalam.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5">
+                                <div
+                                    class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                    <span class="material-symbols-outlined text-2xl">location_on</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-slate-900 dark:text-slate-100 font-bold text-lg">Our Location</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                                        Main Junction, Near Pandalam Palace,<br />
+                                        Pandalam, Pathanamthitta,<br />
+                                        Kerala - 689501
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5">
+                                <div
+                                    class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                                    <span class="material-symbols-outlined text-2xl">schedule</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-slate-900 dark:text-slate-100 font-bold text-lg">Working Hours</h3>
+                                    <p class="text-slate-500 dark:text-slate-400">Monday - Saturday: 8:00 AM - 9:00 PM
+                                    </p>
+                                    <p class="text-slate-500 dark:text-slate-400">Sunday: 9:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Full Width Map -->
+                <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl group">
+                    <a href="https://www.google.com/maps/place/Pandalam,+Kerala/" target="_blank"
+                        class="block relative h-[450px] w-full bg-slate-200 dark:bg-slate-800 cursor-pointer">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d16922.13548738322!2d76.66944849448153!3d9.222599383359924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06172717978767%3A0x8f1885cdfa41a69!2sPandalam%2C%20Kerala!5e1!3m2!1sen!2sin!4v1772596981648!5m2!1sen!2sin"
+                            class="absolute inset-0 w-full h-full grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 pointer-events-none"
+                            style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <!-- Stylized Map Marker Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="relative">
+                                <div
+                                    class="absolute -inset-4 bg-primary/30 rounded-full animate-ping group-hover:bg-primary/50 transition-colors">
+                                </div>
+                                <div
+                                    class="relative z-10 bg-primary text-white p-3 rounded-full shadow-2xl flex items-center justify-center border-4 border-white dark:border-slate-900 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-3xl">directions_car</span>
+                                </div>
+                                <div
+                                    class="absolute top-14 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white dark:bg-slate-900 px-4 py-2 rounded-lg shadow-xl border border-slate-200 dark:border-slate-800">
+                                    <p
+                                        class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1 group-hover:text-primary transition-colors">
+                                        RentaCarPandalam Office <span
+                                            class="material-symbols-outlined text-sm">open_in_new</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </main>
+            <!-- Simple Footer -->
+            <footer data-aos="fade-up"
+                class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 px-6 md:px-20 text-center">
+                <p class="text-slate-500 dark:text-slate-400 text-sm">© 2026 RentaCarPandalam. All rights reserved.
+                    Self-drive made simple.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RentaCarPandalam | Premium Self-Drive Automatic Cars</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style type="text/tailwindcss">
+        :root {
+            --navy-primary: #0A192F;
+            --navy-light: #112240;
+            --silver-accent: #E2E8F0;
+            --silver-text: #94A3B8;
+            --action-blue: #135bec;
+        }
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0A192F",
+                        "accent": "#135bec",
+                        "silver": "#E2E8F0",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-[#f8fafc] font-display text-slate-900">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <header
+            class="sticky top-0 z-50 flex items-center justify-between border-b border-slate-200 bg-white/90 backdrop-blur-md px-6 py-4 md:px-20 lg:px-40">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-3xl font-bold">directions_car</span>
+                <h2 class="text-primary text-xl font-extrabold tracking-tight">RentaCarPandalam</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-slate-600 text-sm font-bold hover:text-accent transition-colors"
+                    href="{% url 'vehicledetails' %}">Cars</a>
+                <a class="text-slate-600 text-sm font-bold hover:text-accent transition-colors" href="{% url 'about' %}">About
+                    Us</a>
+                <a class="text-slate-600 text-sm font-bold hover:text-accent transition-colors"
+                    href="{% url 'contact' %}">Contact</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 border-r border-slate-200 pr-4 mr-2">
+                    <button onclick="window.location.href='{% url 'login' %}'"
+                        class="text-slate-700 text-sm font-bold hover:text-accent">Login</button>
+                    <span class="text-slate-300">/</span>
+                    <button onclick="window.location.href='{% url 'registration' %}'"
+                        class="text-slate-700 text-sm font-bold hover:text-accent">Register</button>
+                </div>
+                <button onclick="window.location.href='{% url 'login' %}'"
+                    class="bg-primary text-white text-sm font-bold px-6 py-2.5 rounded-lg hover:bg-slate-800 transition-all shadow-md">
+                    Book Now
+                </button>
+            </div>
+        </header>
+        <main data-aos="fade-up" class="flex-1">
+            <section data-aos="fade-up" class="relative w-full h-[650px] flex items-center">
+                <div class="absolute inset-0 z-0"
+                    style='background-image: linear-gradient(to right, rgba(10, 25, 47, 0.85) 0%, rgba(10, 25, 47, 0.4) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBt_cAJnEU7Or3li-BiaNCzizJ7ysy5gUQb73cqo2kJVu07-3hCkJvvNtA4thlJmXQAY9SVPu2CtT5QHHCcGcgIIOruN1vgCxJkCFDiGriIWG7OdokjVb9cvrwpAZ22AXs7r1l21rYU8lLMzCLASEyUo-HszthHS0x3elb1svaP5me4U9fwdlpGGrGF29GyPBzBLeXRgFPGSojJuj6Z7wiPTmuKHMwZNpolsWTq76nagOLy-rh06dxqk5jWBQCYf16yp3IwYjlQPf3i"); background-size: cover; background-position: center;'>
+                </div>
+                <div class="relative z-10 w-full px-6 md:px-20 lg:px-40">
+                    <div class="max-w-3xl space-y-8">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-silver text-xs font-bold uppercase tracking-widest">
+                            <span class="flex h-2 w-2 rounded-full bg-green-400"></span>
+                            Automatic Self-Drive Rentals
+                        </div>
+                        <h1 class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                            Your Journey, <br /><span class="text-accent">Simplified.</span>
+                        </h1>
+                        <p class="text-slate-300 text-lg md:text-xl font-medium max-w-xl">
+                            Experience the luxury of effortless driving with our premium fleet of automatic vehicles in
+                            Pandalam. Rent. Drive. Repeat.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <button onclick="window.location.href='{% url 'login' %}'"
+                                class="px-10 py-4 bg-accent text-white font-extrabold rounded-xl shadow-xl shadow-accent/30 hover:bg-blue-600 transition-all flex items-center gap-2 group">
+                                Book Now
+                                <span
+                                    class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                            <div
+                                class="flex items-center gap-2 px-6 py-4 bg-white/5 backdrop-blur-md rounded-xl border border-white/10">
+                                <span class="material-symbols-outlined text-white">verified_user</span>
+                                <span class="text-white font-semibold">Fully Insured Fleet</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section data-aos="fade-up" class="py-24 overflow-hidden">
+                <div class="px-6 md:px-20 lg:px-40 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 text-accent font-bold uppercase tracking-[0.2em] text-xs">
+                            <div class="h-px w-8 bg-accent"></div>
+                            Our Collection
+                        </div>
+                        <h2 class="text-4xl font-extrabold text-primary">Available Cars</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="p-3 rounded-full border border-slate-200 hover:bg-white hover:shadow-lg transition-all text-primary">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button
+                            class="p-3 rounded-full border border-slate-200 hover:bg-white hover:shadow-lg transition-all text-primary">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex gap-8 overflow-x-auto px-6 md:px-20 lg:px-40 pb-10 hide-scrollbar snap-x">
+                    <div data-aos="fade-up" data-aos-delay="100"
+                        class="min-w-[320px] md:min-w-[380px] bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group snap-start">
+                        <div class="h-56 w-full bg-slate-100 relative"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbeLpM4EZQyG-saC7uS1akLzGmZPWyfjuR2Fgy_RPWBOuZX_TxjiHBzuVFmtIqCbwBruaDYUYDrTV33HWmTz5vedqn4ESVCGQL3Jdobvp-hrR0tadnzzrctN4-PeQDFbr9NLuojL0xgKj6a50QX1-Z8g02LOaYALdr6Sgzm-WFEwvCH72u_JhPj4sN0cV3Xqm-L6MesYzqwkVmHfi92QnwHmjId-p_KZBYIgFU4hOHQ-RXFNGC_JQD_z4DbO2eJY4welvqDjQriUs6"); background-size: cover; background-position: center;'>
+                            <div
+                                class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-lg text-primary text-xs font-bold shadow-sm">
+                                Premium
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-bold text-primary">Executive Thar (3 Door)</h3>
+                                <div class="flex items-center gap-1 text-amber-500">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="text-sm font-bold text-slate-700">4.9</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span
+                                        class="material-symbols-outlined text-lg text-accent">airline_seat_recline_extra</span>
+                                    4 Seats
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span class="material-symbols-outlined text-lg text-accent">settings</span>
+                                    Automatic
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-2xl font-black text-primary">$89</span>
+                                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">/ day</span>
+                                </div>
+                                <button onclick="window.location.href='{% url 'login' %}'"
+                                    class="bg-primary text-white font-bold px-5 py-2.5 rounded-xl hover:bg-accent transition-colors text-sm">
+                                    Quick Book
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200"
+                        class="min-w-[320px] md:min-w-[380px] bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group snap-start">
+                        <div class="h-56 w-full bg-slate-100 relative"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8dYC3bCVDU-Jkt3r_EPFHxH46Mxlr1iKlci7bVef_VZUROz2vG71bQQ9a1euHnV-gptdmlgZ2n0bmvFPu3VprtulJGCjUGPd1JHPQOumgsOE-GCV_6Sjq-Rx_hnhLf_s8-fUp-9IXWQo4c_NqupnS43KPJr1POPqxUKgZ0uOaz6GRCljFBrU2DtBTsPK0LVPrQPBNqNQndyuEztZgwpkiucXOWanjI2RWZV5grfde6tzAoFASiD2A9xXrX9A_X_0fIYp_vG5JlKAd"); background-size: cover; background-position: center;'>
+                            <div
+                                class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-lg text-primary text-xs font-bold shadow-sm">
+                                Popular
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-bold text-primary">Ertiga</h3>
+                                <div class="flex items-center gap-1 text-amber-500">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="text-sm font-bold text-slate-700">4.8</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span
+                                        class="material-symbols-outlined text-lg text-accent">airline_seat_recline_extra</span>
+                                    7 Seats
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span class="material-symbols-outlined text-lg text-accent">settings</span>
+                                    Automatic
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-2xl font-black text-primary">$110</span>
+                                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">/ day</span>
+                                </div>
+                                <button onclick="window.location.href='{% url 'login' %}'"
+                                    class="bg-primary text-white font-bold px-5 py-2.5 rounded-xl hover:bg-accent transition-colors text-sm">
+                                    Quick Book
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300"
+                        class="min-w-[320px] md:min-w-[380px] bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group snap-start">
+                        <div class="h-56 w-full bg-slate-100 relative"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfGwFJrDdHiMuLnzxqDyrLsl9Cs90pk-nn8EXU3Td_jV0mXOGjRQk5uCGFYSqP3nI1bVYqsdpO9peaYk1AZIRQQwEliAbj8k6WPetEMU65bKpzyEupmVxHkvuY9RxM6jDWrL6UyVljVPfyw84TUUATDwEWrJVp7ai24He9QRamTE9grLDzYYCfOAGldNNGr5aIBt71jyVirVLimvAdKJW4oUZV9riU6PeGmn4IyefqGq3D4DOnSAGHNzVqraMm6O9wS9IafjqSeIeU"); background-size: cover; background-position: center;'>
+                            <div
+                                class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md rounded-lg text-primary text-xs font-bold shadow-sm">
+                                Eco
+                            </div>
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xl font-bold text-primary">New i20</h3>
+                                <div class="flex items-center gap-1 text-amber-500">
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                    <span class="text-sm font-bold text-slate-700">4.7</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span
+                                        class="material-symbols-outlined text-lg text-accent">airline_seat_recline_extra</span>
+                                    5 Seats
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                                    <span class="material-symbols-outlined text-lg text-accent">settings</span>
+                                    Automatic
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-2xl font-black text-primary">$65</span>
+                                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">/ day</span>
+                                </div>
+                                <button onclick="window.location.href='{% url 'login' %}'"
+                                    class="bg-primary text-white font-bold px-5 py-2.5 rounded-xl hover:bg-accent transition-colors text-sm">
+                                    Quick Book
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section data-aos="fade-up"
+                class="bg-primary py-24 px-6 md:px-20 lg:px-40 text-white overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-1/3 h-full bg-white/5 skew-x-12 translate-x-1/2"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div class="space-y-8">
+                        <div
+                            class="inline-block px-4 py-1 rounded-lg bg-accent/20 border border-accent/30 text-accent font-bold text-xs uppercase tracking-widest">
+                            Process
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-black leading-tight">Rent in 3 <br /><span
+                                class="text-silver-text">Simple Steps</span></h2>
+                        <p class="text-slate-400 text-lg leading-relaxed">We've streamlined the car rental experience so
+                            you can focus on the road ahead.</p>
+                        <div class="space-y-10">
+                            <div class="flex gap-6" data-aos="fade-left" data-aos-delay="100">
+                                <div
+                                    class="size-14 shrink-0 rounded-2xl bg-white/10 flex items-center justify-center text-accent text-2xl font-black border border-white/10">
+                                    01</div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Select Your Ride</h4>
+                                    <p class="text-slate-400">Browse our 100% automatic fleet and choose the one that
+                                        fits your vibe.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6" data-aos="fade-left" data-aos-delay="200">
+                                <div
+                                    class="size-14 shrink-0 rounded-2xl bg-white/10 flex items-center justify-center text-accent text-2xl font-black border border-white/10">
+                                    02</div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Book Online</h4>
+                                    <p class="text-slate-400">Pick your dates and secure your booking with our seamless
+                                        payment portal.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6" data-aos="fade-left" data-aos-delay="300">
+                                <div
+                                    class="size-14 shrink-0 rounded-2xl bg-white/10 flex items-center justify-center text-accent text-2xl font-black border border-white/10">
+                                    03</div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">Unlock &amp; Drive</h4>
+                                    <p class="text-slate-400">Head to the pickup point, get your keys, and enjoy the
+                                        freedom of the drive.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-[600px] hidden lg:block">
+                        <div class="absolute inset-0 rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                            <img alt="Car interior" class="w-full h-full object-cover opacity-80"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPyimlYq2_CoH_Z_8tz36Y4RcpavbhBuCbdXe8ryubJqKT0xROKzInizK6EJ4nk37O955utRqNTM7Fw15S5VG1MFwkTcwq4U5KR1ReebhVHhy0vIq-yVGt0WysgUXKHIBYrCS-owr77ZMzW1LrnnC47tylP6G5uMHB6TLixdkqSgz0o29THfU8Ttc4eaqvSNchQrpHMW8ptNNL8sTu7lqyqQWPiokMmduq0FnjyOWSxROJ0hY6DZ6YYR9y3k4YLHyp6XEqCGsCtvoq" />
+                        </div>
+                        <div class="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-2xl max-w-xs">
+                            <div class="flex gap-1 text-amber-400 mb-4">
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                            </div>
+                            <p class="text-slate-600 text-sm italic font-medium">"The easiest rental experience I've
+                                ever had. No paperwork hassle, just drive!"</p>
+                            <div class="mt-4 flex items-center gap-3">
+                                <div class="size-10 rounded-full bg-slate-100 overflow-hidden">
+                                    <img alt="Portrait"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0suYh8R500Srlt8DlxoZ20PofVKvt0jnVu5nnV4KoGx7QDArV2DeMT9CW550BkXPjfqnkrr-XwJr-nHdI0f0k1BZKfXfDf4wosdTmT6Du0hMAXBTFXjK4Z0fgxB6qa6WHfZf4KBkS57OwfrSa53RDkm8lIddRgUzRl7gGl7vOBub-NviHFW2XhnXa-BPdffIj_DTMg9tsopj4XLbT1Mdbnp7Q88p3y-CWBvPQ4c-NErC_VZ8YqbCapTGfJCd6iujneGFvrkVGYLhW" />
+                                </div>
+                                <span class="text-primary font-bold text-sm">Emily Roberts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer data-aos="fade-up" class="bg-white border-t border-slate-200 pt-20 pb-10 px-6 md:px-20 lg:px-40">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-slate-100">
+                <div class="md:col-span-5 space-y-6">
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-3xl font-bold">directions_car</span>
+                        <h2 class="text-primary text-2xl font-extrabold tracking-tight">RentaCarPandalam</h2>
+                    </div>
+                    <p class="text-slate-500 max-w-md leading-relaxed">
+                        Redefining urban mobility with premium self-drive automatic vehicles. Experience comfort,
+                        reliability, and style in every mile.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="size-10 rounded-full bg-slate-50 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                            href="#"><span class="material-symbols-outlined text-xl">share</span></a>
+                        <a class="size-10 rounded-full bg-slate-50 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                            href="#"><span class="material-symbols-outlined text-xl">public</span></a>
+                    </div>
+                </div>
+                <div class="md:col-span-2 space-y-6">
+                    <h6 class="text-primary font-bold uppercase text-xs tracking-[0.2em]">Quick Links</h6>
+                    <ul class="space-y-4 text-sm font-semibold text-slate-500">
+                        <li><a class="hover:text-accent transition-colors" href="#">Cars</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="{% url 'about' %}">About Us</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">How it Works</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">F.A.Q</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2 space-y-6">
+                    <h6 class="text-primary font-bold uppercase text-xs tracking-[0.2em]">Support</h6>
+                    <ul class="space-y-4 text-sm font-semibold text-slate-500">
+                        <li><a class="hover:text-accent transition-colors" href="{% url 'contact' %}">Contact</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Terms of Use</a></li>
+                        <li><a class="hover:text-accent transition-colors" href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 space-y-6">
+                    <h6 class="text-primary font-bold uppercase text-xs tracking-[0.2em]">Contact Us</h6>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-slate-600">
+                            <span class="material-symbols-outlined text-accent">call</span>
+                            +91 98765 43210
+                        </div>
+                        <div class="flex items-center gap-3 text-sm font-semibold text-slate-600">
+                            <span class="material-symbols-outlined text-accent">mail</span>
+                            hello@rentacarpandalam.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-400 text-xs font-medium">© 2026 RentaCarPandalam. Built for enthusiasts by
+                    enthusiasts.</p>
+                <div class="flex gap-8 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                    <a href="#">Security</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

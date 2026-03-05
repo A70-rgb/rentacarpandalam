@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Register | RentaCarPandalam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --surface: #ffffff;
+            --background: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <div class="hidden lg:block lg:w-1/2 relative">
+            <img alt="Car Interior" class="absolute inset-0 w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2m1mlFuIyFct1LrpK_EYvLox-Tu8wr54CqMLT9upUDfPWRsQEmqs9sFFYHCJyToVID3kVWrJmQrLXsEfLfY6-TxO8aZtBDgVkj3LSi94xlYIJTDHk-4o1l6N7ug-_CByw5jEA_nMXrmLqNOUGXr5M-LUJkyhN1YpsFF01CaIE5NEFjBn42lqEZahJI5HAAeHSYHoCRSXcqB4Yytg-5uTF-UgLaZCIID9wTXg4Yx8m3XVyng7aNReiQ_K-0yE8NkKaKOGT97KqWFXG" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+            <div class="absolute bottom-12 left-12 right-12 text-white">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="material-symbols-outlined text-4xl text-blue-400">directions_car</span>
+                    <span class="text-2xl font-bold tracking-tight uppercase">RentaCar<span
+                            class="text-blue-400">Pandalam</span></span>
+                </div>
+                <h2 class="text-4xl font-bold mb-4">Premium Self-Drive Experience</h2>
+                <p class="text-lg text-slate-200 max-w-md">Experience the freedom of automatic driving. Register once,
+                    verify your identity, and unlock our entire fleet of modern vehicles.</p>
+            </div>
+            <div
+                class="absolute top-12 left-12 flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                <span class="material-symbols-outlined text-blue-400 text-sm">verified_user</span>
+                <span class="text-xs font-semibold text-white uppercase tracking-wider">Secure Verification
+                    System</span>
+            </div>
+        </div>
+        <div class="w-full lg:w-1/2 h-full flex flex-col bg-white">
+            <div class="px-8 pt-8 pb-4 lg:px-16 flex justify-between items-center">
+                <div class="lg:hidden flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-3xl">directions_car</span>
+                    <span class="text-xl font-bold tracking-tight text-slate-800 uppercase">RentaCar<span
+                            class="text-primary">Pandalam</span></span>
+                </div>
+                <div class="text-sm text-slate-500">
+                    Already have an account? <a class="text-primary font-semibold hover:underline" href="{% url 'login' %}">Log
+                        in</a>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar px-8 lg:px-16 py-8">
+                <div class="max-w-xl mx-auto lg:mx-0">
+                    <div class="mb-10">
+                        <h1 class="text-3xl font-bold text-slate-900 mb-2">Create Account</h1>
+                        <p class="text-slate-500">Please provide your details and identity documents for verification.
+                        </p>
+                    </div>
+                    <form class="space-y-6 pb-12" action="login.html">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700">Full Name</label>
+                                <input
+                                    class="w-full px-4 py-3 rounded-xl border-slate-200 focus:ring-primary focus:border-primary transition-all"
+                                    placeholder="As per documents" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-700">Phone Number</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">+91</span>
+                                    <input
+                                        class="w-full pl-12 pr-4 py-3 rounded-xl border-slate-200 focus:ring-primary focus:border-primary transition-all"
+                                        placeholder="98765 43210" type="tel" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">Email Address</label>
+                            <input
+                                class="w-full px-4 py-3 rounded-xl border-slate-200 focus:ring-primary focus:border-primary transition-all"
+                                placeholder="name@example.com" type="email" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">Residential Address</label>
+                            <textarea
+                                class="w-full px-4 py-3 rounded-xl border-slate-200 focus:ring-primary focus:border-primary transition-all resize-none"
+                                placeholder="House No, Street, Landmark, Pandalam..." rows="2"></textarea>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">Password</label>
+                            <div class="relative">
+                                <input
+                                    class="w-full px-4 py-3 rounded-xl border-slate-200 focus:ring-primary focus:border-primary transition-all"
+                                    placeholder="Create a strong password" type="password" />
+                                <button
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                    type="button">
+                                    <span class="material-symbols-outlined">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pt-4 space-y-6">
+                            <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
+                                <span class="material-symbols-outlined text-primary">verified</span>
+                                <h3 class="font-bold text-slate-900">Identity Verification</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Aadhaar
+                                        Card (Front &amp; Back)</label>
+                                    <div
+                                        class="group border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center hover:border-primary/50 hover:bg-blue-50/30 transition-all cursor-pointer">
+                                        <div class="mb-2">
+                                            <span
+                                                class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-3xl">cloud_upload</span>
+                                        </div>
+                                        <p class="text-xs font-medium text-slate-600">Click to upload or drag</p>
+                                        <p class="text-[10px] text-slate-400 mt-1 uppercase">PDF, JPG (Max 5MB)</p>
+                                        <input class="hidden" type="file" />
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Driving
+                                        License</label>
+                                    <div
+                                        class="group border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center hover:border-primary/50 hover:bg-blue-50/30 transition-all cursor-pointer">
+                                        <div class="mb-2">
+                                            <span
+                                                class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-3xl">badge</span>
+                                        </div>
+                                        <p class="text-xs font-medium text-slate-600">Click to upload or drag</p>
+                                        <p class="text-[10px] text-slate-400 mt-1 uppercase">Clear photo required</p>
+                                        <input class="hidden" type="file" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 flex gap-3 border border-slate-200">
+                            <span class="material-symbols-outlined text-slate-400 text-sm mt-0.5">lock</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">
+                                Your data is secured with bank-grade encryption. Documents are strictly used for
+                                identity verification purposes in compliance with local transport regulations.
+                            </p>
+                        </div>
+                        <div class="pt-4">
+                            <button
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition-all transform hover:scale-[1.01] active:scale-100 flex items-center justify-center gap-2"
+                                type="submit">
+                                Create Account
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                        <p class="text-center text-[11px] text-slate-400">
+                            By creating an account, you agree to RentaCarPandalam's <a class="underline" href="#">Terms
+                                of Service</a> and <a class="underline" href="#">Privacy Policy</a>.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>
